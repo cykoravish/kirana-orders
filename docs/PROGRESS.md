@@ -13,7 +13,7 @@ list to a shopkeeper, and chose it.
 
 ## Next task
 
-The user commits and pushes the database connection. Then a safe `.env.example`, folder structure and README.
+The user commits and pushes `.env.example`. Then folder structure and README.
 
 ## Decisions
 
@@ -70,3 +70,4 @@ Nothing yet. Add one line per new concept, in the user's own words.
 - **2026-12-27:** Created the `kirana_orders` database with pgAdmin and checked it in psql with `\l`.
 - **2026-12-27:** Added `DATABASE_URL` to `.env` (ignored by Git) and installed `pg`.
 - **2026-12-27:** Wrote `src/lib/db.ts` and `/api/health`. The app reads from the database.
+- **2026-12-27:** Added `.env.example` and allowed it in `.gitignore`. The real `.env` stays ignored.
