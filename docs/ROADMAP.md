@@ -26,12 +26,12 @@ The user writes all the code. Claude guides and reviews.
 ## Phase 2: Project setup
 
 - [x] Git repository and GitHub
-- [ ] Folder structure
+- [x] Folder structure
 - [x] Linting, formatting and environment variables
-- [ ] README
+- [x] README (short version)
 
 **Learn:** Git workflow, branches, pull requests, keeping secrets out of code
-**Done when:** a new developer can run the project by following the README.
+**Done when:** the project runs locally and is on GitHub.
 
 ## Phase 3: Database and backend
 
@@ -104,6 +104,7 @@ The user writes all the code. Claude guides and reviews.
 - [ ] Get a VPS and log in with an SSH key (costs money, compare options first)
 - [ ] Separate user, firewall and updates
 - [ ] Reverse proxy, domain and HTTPS
+- [ ] Write the steps to run the app in the README
 - [ ] First deployment by hand
 
 **Learn:** Linux, networking, DNS, TLS
