@@ -4,7 +4,7 @@
 
 - **Phase:** 3, database and backend (from Phase 0, only the shopkeeper talk is left)
 - **Last updated:** 2026-12-27
-- **Code:** Next.js project connected to PostgreSQL, `/api/health` works
+- **Code:** Next.js app connected to PostgreSQL, `/api/health` works. No tables exist yet
 
 ## How it started
 
@@ -13,7 +13,12 @@ list to a shopkeeper, and chose it.
 
 ## Next task
 
-The user commits and pushes the README. Then writes the SQL for the first table, `shops`, as a migration.
+1. The user writes `CREATE TABLE shops` in `db/migrations/001_create_shops.sql`. The file exists but is
+   empty (checked 2026-12-27), so ask if it was written but not saved. Columns are in `docs/requirements.md`.
+   The user picks the types and what is `UNIQUE`. Claude reviews before it is run.
+2. Then `orders` and `order_items` the same way. Use `docs/database-diagram.png` for the links.
+
+Not committed yet: `db/`, `docs/database-diagram.png` and this file.
 
 ## Decisions
 
@@ -55,7 +60,9 @@ The user commits and pushes the README. Then writes the SQL for the first table,
 
 ## Learned
 
-Nothing yet. Add one line per new concept, in the user's own words.
+Covered so far: `git init/add/commit/push`, `.gitignore`, `psql` (`\l`, `\c`, `\q`), connection string, pool,
+driver vs ORM, route handlers, ESLint vs Prettier, migrations, primary and foreign keys.
+Not yet in the user's own words. Ask for a short explain-back on migrations and foreign keys.
 
 ## Log
 
@@ -64,3 +71,4 @@ Nothing yet. Add one line per new concept, in the user's own words.
 - **Phase 2 (2026-12-27):** Git and GitHub, Next.js 16.5.3, local `kirana_orders` database, `src/lib/db.ts` with
   `/api/health`, `.env.example`, ESLint, Prettier (skips Markdown) and a short README. The user chose to leave
   the run steps out of the README, so they are in Phase 10. ESLint 10 peer warnings from npm are harmless.
+- **Phase 3 (2026-12-27):** Started. Made `docs/database-diagram.png` at the user's request and an empty first migration.
