@@ -4,7 +4,7 @@
 
 - **Phase:** 2, project setup (from Phase 0, only the shopkeeper talk is left)
 - **Last updated:** 2026-12-27
-- **Code:** nothing written yet
+- **Code:** new Next.js project (TypeScript, Tailwind, ESLint, React Compiler), no app code yet
 
 ## How it started
 
@@ -13,8 +13,7 @@ list to a shopkeeper, and chose it.
 
 ## Next task
 
-The user runs `git init` in the project folder and makes the first commit with `CLAUDE.md` and `docs/`.
-Then a GitHub repository, then the Next.js project.
+The user commits and pushes the new Next.js project. Then PostgreSQL for development and `.env`.
 
 ## Decisions
 
@@ -63,3 +62,5 @@ Nothing yet. Add one line per new concept, in the user's own words.
 - **2026-12-27:** Added ordering from home to `docs/requirements.md` at the user's request.
 - **2026-12-27:** User designed the diagram, tables, statuses and API list. Claude refined them and wrote the Design section.
 - **2026-12-27:** Phase 1 closed at the user's request, API details moved to Phase 3.
+- **2026-12-27:** Git started, first commit pushed to GitHub.
+- **2026-12-27:** Created the Next.js 16.5.3 project with npm. `npm audit` found nothing.

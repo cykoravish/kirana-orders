@@ -25,7 +25,7 @@ The user writes all the code. Claude guides and reviews.
 
 ## Phase 2: Project setup
 
-- [ ] Git repository and GitHub
+- [x] Git repository and GitHub
 - [ ] Folder structure
 - [ ] Linting, formatting and environment variables
 - [ ] README
