@@ -13,12 +13,12 @@ list to a shopkeeper, and chose it.
 
 ## Next task
 
-The user commits and pushes `.env.example`. Then folder structure and README.
+The user adds `.prettierignore` for Markdown files, then commits and pushes. Then folder structure and README.
 
 ## Decisions
 
 | Date | Decision | Why |
-|---|---|---|
+| --- | --- | --- |
 | 2026-12-26 | App for sending a list to a kirana shop by QR | The user faced the problem in a shop |
 | 2026-12-26 | User writes all code, Claude only guides | The goal is to learn everything up to production |
 | 2026-12-26 | Version 1 is website only, WhatsApp later | Keep the first version small |
@@ -51,7 +51,7 @@ The user commits and pushes `.env.example`. Then folder structure and README.
 
 ## Problems solved
 
-None yet.
+- **2026-12-27:** git-guard blocked npm. Prettier had padded a Markdown table with 100+ spaces, a false alarm.
 
 ## Learned
 
@@ -71,3 +71,4 @@ Nothing yet. Add one line per new concept, in the user's own words.
 - **2026-12-27:** Added `DATABASE_URL` to `.env` (ignored by Git) and installed `pg`.
 - **2026-12-27:** Wrote `src/lib/db.ts` and `/api/health`. The app reads from the database.
 - **2026-12-27:** Added `.env.example` and allowed it in `.gitignore`. The real `.env` stays ignored.
+- **2026-12-27:** Set up Prettier with `npm run format`. ESLint 10 peer warnings from Next.js plugins are harmless.

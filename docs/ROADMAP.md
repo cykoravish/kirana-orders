@@ -27,7 +27,7 @@ The user writes all the code. Claude guides and reviews.
 
 - [x] Git repository and GitHub
 - [ ] Folder structure
-- [ ] Linting, formatting and environment variables
+- [x] Linting, formatting and environment variables
 - [ ] README
 
 **Learn:** Git workflow, branches, pull requests, keeping secrets out of code
