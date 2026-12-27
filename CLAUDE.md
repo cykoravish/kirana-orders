@@ -37,4 +37,7 @@ Full flow, rules and version 1 scope: `docs/requirements.md` (read it when they 
 
 Project files: always simple English. Chat: short and simple, in the language the user is using
 (Hindi in Devanagari with English technical terms, or English).
+Every command, query or config line the user must type goes in its own code block with a copy button,
+never only inside a sentence. One command per block.
+Give exactly one step per reply, keep it short, and wait until the user says it is done.
 Messages often come by voice, so expect speech recognition mistakes. Machine: Windows 11.

@@ -4,7 +4,7 @@
 
 - **Phase:** 2, project setup (from Phase 0, only the shopkeeper talk is left)
 - **Last updated:** 2026-12-27
-- **Code:** new Next.js project (TypeScript, Tailwind, ESLint, React Compiler), no app code yet
+- **Code:** Next.js project connected to PostgreSQL, `/api/health` works
 
 ## How it started
 
@@ -13,7 +13,7 @@ list to a shopkeeper, and chose it.
 
 ## Next task
 
-The user commits and pushes the new Next.js project. Then PostgreSQL for development and `.env`.
+The user commits and pushes the database connection. Then a safe `.env.example`, folder structure and README.
 
 ## Decisions
 
@@ -33,6 +33,8 @@ The user commits and pushes the new Next.js project. Then PostgreSQL for develop
 | 2026-12-27 | Design rules such as request_id, slug, paise and polling | Hard to change later, see `docs/requirements.md` |
 | 2026-12-27 | Next.js for both frontend and backend, with PostgreSQL | One project to build and deploy, and public pages get good SEO |
 | 2026-12-27 | TypeScript, not plain JavaScript | It catches many mistakes before the code runs |
+| 2026-12-27 | Local PostgreSQL 18 for development | Already installed and running on the laptop |
+| 2026-12-27 | `pg` driver with hand-written SQL, no ORM for now | Learn SQL properly first |
 | 2026-12-27 | Start setup now, write each API's details just before building it | The design is enough to start |
 
 ## Open questions
@@ -64,3 +66,7 @@ Nothing yet. Add one line per new concept, in the user's own words.
 - **2026-12-27:** Phase 1 closed at the user's request, API details moved to Phase 3.
 - **2026-12-27:** Git started, first commit pushed to GitHub.
 - **2026-12-27:** Created the Next.js 16.5.3 project with npm. `npm audit` found nothing.
+- **2026-12-27:** Next.js project committed and pushed.
+- **2026-12-27:** Created the `kirana_orders` database with pgAdmin and checked it in psql with `\l`.
+- **2026-12-27:** Added `DATABASE_URL` to `.env` (ignored by Git) and installed `pg`.
+- **2026-12-27:** Wrote `src/lib/db.ts` and `/api/health`. The app reads from the database.
