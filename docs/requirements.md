@@ -23,14 +23,16 @@ before the customer arrives, and the customer comes to the shop to pay and colle
 
 1. Signs up with the shop's details and gets a shop URL and a QR code to print.
 2. Logs in and keeps the orders page open. New orders appear on it.
-3. Opens an order and starts packing.
+3. Opens an order, accepts or rejects it, and starts packing.
 4. Marks each item as packed, partly available or not available, and enters its price.
 5. The app adds up the total. The shopkeeper marks the order packed.
 6. Takes the payment, hands over the items and marks the order completed.
 
 ## Rules
 
-- Order status: created, in_progress, packed, completed. It can be cancelled any time before completed.
+- Order status: created, accepted, in_progress, packed, completed.
+- `rejected` means the shop stopped the order. The shop can do this any time before completed.
+- `cancelled` means the customer stopped it. The customer can do this only while it is `created`.
 - Completed means the money is received and the items are handed over.
 - Item status: waiting, packed, partly available, not available.
 - The price is for the whole line (1 kg sugar = 45), not a rate per kg.
@@ -48,7 +50,7 @@ before the customer arrives, and the customer comes to the shop to pay and colle
 |---|---|
 | An item is out of stock | Shopkeeper marks it not available, customer sees it |
 | Internet drops while sending | The list stays on the page and can be sent again, without a duplicate order |
-| Someone sends fake orders | Shopkeeper can cancel, and we limit how many can be sent |
+| Someone sends fake orders | Shopkeeper can reject, and we limit how many can be sent |
 | Customer clears browser data or changes phone | Old orders are no longer visible to them (accepted in version 1) |
 
 ## Not in version 1
@@ -79,6 +81,7 @@ number verification (OTP), credit (udhaar) accounts.
 | Customer | See the shop's details | GET |
 | Customer | Send an order | POST |
 | Customer | See their own orders | GET |
+| Customer | Cancel their own order | PATCH |
 | Owner | Create a shop (sign up) | POST |
 | Owner | Log in | POST |
 | Owner | See their shop's orders | GET |

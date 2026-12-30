@@ -3,7 +3,7 @@
 ## Current status
 
 - **Phase:** 3, database and backend (from Phase 0, only the shopkeeper talk is left)
-- **Last updated:** 2026-12-27
+- **Last updated:** 2026-12-30
 - **Code:** Next.js app connected to PostgreSQL, `/api/health` works. No tables exist yet
 
 ## How it started
@@ -13,12 +13,11 @@ list to a shopkeeper, and chose it.
 
 ## Next task
 
-1. The user writes `CREATE TABLE shops` in `db/migrations/001_create_shops.sql`. The file exists but is
-   empty (checked 2026-12-27), so ask if it was written but not saved. Columns are in `docs/requirements.md`.
-   The user picks the types and what is `UNIQUE`. Claude reviews before it is run.
-2. Then `orders` and `order_items` the same way. Use `docs/database-diagram.png` for the links.
-
-Not committed yet: `db/`, `docs/database-diagram.png` and this file.
+1. `db/migrations/001_create_shops.sql` is written but not run yet. The user drafted it, then asked Claude
+   to write the final version (2026-12-28). The user explains it back, then runs it with `psql`.
+2. `002_create_orders.sql` is written too (by Claude at the user's request, 2026-12-28), not run yet.
+3. `003_create_order_items.sql` is written (user's draft, finished by Claude at the user's request, 2026-12-30),
+   not run yet. All three files are ready: explain back, then run them in order.
 
 ## Decisions
 
@@ -41,6 +40,9 @@ Not committed yet: `db/`, `docs/database-diagram.png` and this file.
 | 2026-12-27 | Local PostgreSQL 18 for development | Already installed and running on the laptop |
 | 2026-12-27 | `pg` driver with hand-written SQL, no ORM for now | Learn SQL properly first |
 | 2026-12-27 | Start setup now, write each API's details just before building it | The design is enough to start |
+| 2026-12-28 | One `item` text column, no separate quantity or unit | Price is for the whole line, and text like "10 rupees of coriander" is hard to split |
+| 2026-12-28 | Added statuses `accepted` and `rejected`: rejected = stopped by the shop, cancelled = stopped by the customer | The customer knows the shop saw the order, and we know who stopped it |
+| 2026-12-30 | Indexes on `order_items.order_id` and `orders.browser_id` (user wrote the second) | Finds an order's items, and a customer's orders, without reading the whole table |
 
 ## Open questions
 
