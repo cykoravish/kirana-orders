@@ -3,6 +3,8 @@ import { pool } from "@/lib/db";
 import bcrypt from "bcryptjs";
 import z from "zod";
 
+const MAX_SLUG_ATTEMPTS = 5;
+
 const signupSchema = z.object({
   name: z
     .string("Name is required")
@@ -53,20 +55,32 @@ export async function POST(req: Request) {
     const slugQuery = "SELECT slug FROM shops WHERE slug = $1";
     let slug = baseSlug;
     let counter = 2;
-    let existingSlug = await pool.query(slugQuery, [slug]);
 
-    while (existingSlug.rows.length > 0) {
-      slug = `${baseSlug}-${counter}`;
-      counter++;
-      existingSlug = await pool.query(slugQuery, [slug]);
+    for (let attempt = 1; attempt <= MAX_SLUG_ATTEMPTS; attempt++) {
+      let existingSlug = await pool.query(slugQuery, [slug]);
+
+      while (existingSlug.rows.length > 0) {
+        slug = `${baseSlug}-${counter}`;
+        counter++;
+        existingSlug = await pool.query(slugQuery, [slug]);
+      }
+
+      // Another sign-up can take the slug after the check above.
+      // Then no row is inserted and we try again with the next slug.
+      const inserted = await pool.query(
+        `INSERT INTO shops (name, phone, email, password_hash, slug)
+         VALUES ($1, $2, $3, $4, $5)
+         ON CONFLICT (slug) DO NOTHING
+         RETURNING slug`,
+        [name, phone, email, passwordHash, slug],
+      );
+
+      if (inserted.rows.length > 0) {
+        return Response.json({ name, slug }, { status: 201 });
+      }
     }
 
-    await pool.query(
-      "INSERT INTO shops (name, phone, email, password_hash, slug) VALUES ($1, $2, $3, $4, $5)",
-      [name, phone, email, passwordHash, slug],
-    );
-
-    return Response.json({ name, slug }, { status: 201 });
+    throw new Error(`No free slug found for "${baseSlug}"`);
   } catch (error) {
     return handleError(error);
   }

@@ -5,7 +5,7 @@
 - **Phase:** 3, database and backend (from Phase 0, only the shopkeeper talk is left)
 - **Last updated:** 2027-01-01
 - **Code:** Next.js app connected to PostgreSQL, `/api/health` works. All three tables and their indexes exist locally.
-  `POST /api/shops` works: 201, 400, 409 for a used email, 500
+  `POST /api/shops` works: 201, 400 with all field errors, 409 for a used email, 500
 
 ## How it started
 
@@ -14,8 +14,8 @@ list to a shopkeeper, and chose it.
 
 ## Next task
 
-1. Sign-up works (user tested 201 and the `-2` slug). Now the user replaces the `catch` in `route.ts` with `handleError` from `src/lib/api-response.ts`, then commits.
-2. Then the order API.
+1. Order API: the user first decides what the browser sends, what the server replies and what can go wrong.
+2. Commit the slug retry in sign-up first (Claude wrote it, asked): two sign-ups with the same name at once now both work.
 
 ## Decisions
 
