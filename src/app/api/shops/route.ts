@@ -1,16 +1,47 @@
+import { handleError } from "@/lib/api-response";
 import { pool } from "@/lib/db";
 import bcrypt from "bcryptjs";
-import { DatabaseError } from "pg";
+import z from "zod";
+
+const signupSchema = z.object({
+  name: z
+    .string("Name is required")
+    .trim()
+    .min(1, "Name is required")
+    .max(100, "Name is too long"),
+  phone: z
+    .string("Phone number is required")
+    .trim()
+    .regex(/^[6-9]\d{9}$/, "Invalid phone number"),
+  email: z
+    .string("Email is required")
+    .trim()
+    .toLowerCase()
+    .max(254, "Email is too long")
+    .pipe(z.email("Invalid email")),
+  password: z
+    .string("Password is required")
+    .min(8, "Password must be at least 8 characters")
+    // bcrypt ignores everything after 72 bytes
+    .refine((value) => Buffer.byteLength(value) <= 72, "Password is too long"),
+});
 
 export async function POST(req: Request) {
   try {
-    const { name, phone, email, password } = await req.json();
-    if (!name || !phone || !email || !password) {
+    const body = await req.json();
+    const result = signupSchema.safeParse(body);
+
+    if (!result.success) {
       return Response.json(
-        { error: "All fields are required" },
+        {
+          error: "Invalid input",
+          fields: z.flattenError(result.error).fieldErrors,
+        },
         { status: 400 },
       );
     }
+
+    const { name, phone, email, password } = result.data;
     const passwordHash = await bcrypt.hash(password, 10);
 
     const baseSlug =
@@ -37,16 +68,6 @@ export async function POST(req: Request) {
 
     return Response.json({ name, slug }, { status: 201 });
   } catch (error) {
-    if (
-      error instanceof DatabaseError &&
-      error.constraint === "shops_email_key"
-    ) {
-      return Response.json(
-        { error: "Email already registered" },
-        { status: 409 },
-      );
-    }
-    console.error(error);
-    return Response.json({ error: "something went wrong" }, { status: 500 });
+    return handleError(error);
   }
 }

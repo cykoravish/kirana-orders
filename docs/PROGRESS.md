@@ -14,8 +14,8 @@ list to a shopkeeper, and chose it.
 
 ## Next task
 
-1. Commit the create-shop API. Then build login or the order API (ask the user which one first).
-2. Later: check the input properly (email format, password length, text only). Broken JSON gives 500 now, should be 400.
+1. Sign-up works (user tested 201 and the `-2` slug). Now the user replaces the `catch` in `route.ts` with `handleError` from `src/lib/api-response.ts`, then commits.
+2. Then the order API.
 
 ## Decisions
 
