@@ -35,7 +35,7 @@ The user writes all the code. Claude guides and reviews.
 
 ## Phase 3: Database and backend
 
-- [ ] Create tables with migrations
+- [x] Create tables with migrations
 - [ ] Write request, response and errors for each API just before building it
 - [ ] API to create and view orders
 - [ ] Input validation and error handling

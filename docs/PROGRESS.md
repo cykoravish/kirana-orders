@@ -3,8 +3,9 @@
 ## Current status
 
 - **Phase:** 3, database and backend (from Phase 0, only the shopkeeper talk is left)
-- **Last updated:** 2026-12-30
-- **Code:** Next.js app connected to PostgreSQL, `/api/health` works. No tables exist yet
+- **Last updated:** 2027-01-01
+- **Code:** Next.js app connected to PostgreSQL, `/api/health` works. All three tables and their indexes exist locally.
+  `POST /api/shops` works: 201, 400, 409 for a used email, 500
 
 ## How it started
 
@@ -13,11 +14,8 @@ list to a shopkeeper, and chose it.
 
 ## Next task
 
-1. `db/migrations/001_create_shops.sql` is written but not run yet. The user drafted it, then asked Claude
-   to write the final version (2026-12-28). The user explains it back, then runs it with `psql`.
-2. `002_create_orders.sql` is written too (by Claude at the user's request, 2026-12-28), not run yet.
-3. `003_create_order_items.sql` is written (user's draft, finished by Claude at the user's request, 2026-12-30),
-   not run yet. All three files are ready: explain back, then run them in order.
+1. Commit the create-shop API. Then build login or the order API (ask the user which one first).
+2. Later: check the input properly (email format, password length, text only). Broken JSON gives 500 now, should be 400.
 
 ## Decisions
 
@@ -43,6 +41,9 @@ list to a shopkeeper, and chose it.
 | 2026-12-28 | One `item` text column, no separate quantity or unit | Price is for the whole line, and text like "10 rupees of coriander" is hard to split |
 | 2026-12-28 | Added statuses `accepted` and `rejected`: rejected = stopped by the shop, cancelled = stopped by the customer | The customer knows the shop saw the order, and we know who stopped it |
 | 2026-12-30 | Indexes on `order_items.order_id` and `orders.browser_id` (user wrote the second) | Finds an order's items, and a customer's orders, without reading the whole table |
+| 2026-12-30 | Build the create-shop API before the order API | An order needs a shop to point to |
+| 2027-01-01 | `bcryptjs` for password hashing | Pure JavaScript, so no compile problems on install |
+| 2027-01-01 | Slug = only the shop name, and a number (`-2`, `-3`) only if it is taken. User's idea, Claude wrote the loop at the user's request (2027-01-01) | Short link that is easy to read |
 
 ## Open questions
 
@@ -59,6 +60,7 @@ list to a shopkeeper, and chose it.
 ## Problems solved
 
 - **2026-12-27:** git-guard blocked npm. Prettier had padded a Markdown table with 100+ spaces, a false alarm.
+- **2026-12-30:** `psql` errors came from typing: `-u` instead of `-U`, and misspelled paths. Use Tab to complete paths.
 
 ## Learned
 
@@ -73,4 +75,5 @@ Not yet in the user's own words. Ask for a short explain-back on migrations and 
 - **Phase 2 (2026-12-27):** Git and GitHub, Next.js 16.5.3, local `kirana_orders` database, `src/lib/db.ts` with
   `/api/health`, `.env.example`, ESLint, Prettier (skips Markdown) and a short README. The user chose to leave
   the run steps out of the README, so they are in Phase 10. ESLint 10 peer warnings from npm are harmless.
-- **Phase 3 (2026-12-27):** Started. Made `docs/database-diagram.png` at the user's request and an empty first migration.
+- **Phase 3 (from 2026-12-27):** The user ran migrations 001 to 003 and wrote `POST /api/shops`, tested with Postman.
+  Claude wrote the slug loop and the 409 reply at the user's request.
