@@ -1,5 +1,6 @@
 import { handleError } from "@/lib/api-response";
 import { pool } from "@/lib/db";
+import { createSession, setSessionCookie } from "@/lib/session";
 import bcrypt from "bcryptjs";
 import z from "zod";
 
@@ -71,11 +72,17 @@ export async function POST(req: Request) {
         `INSERT INTO shops (name, phone, email, password_hash, slug)
          VALUES ($1, $2, $3, $4, $5)
          ON CONFLICT (slug) DO NOTHING
-         RETURNING slug`,
+         RETURNING id, slug`,
         [name, phone, email, passwordHash, slug],
       );
 
       if (inserted.rows.length > 0) {
+        const token = await createSession(
+          inserted.rows[0].id,
+          req.headers.get("user-agent"),
+        );
+        await setSessionCookie(token);
+
         return Response.json({ name, slug }, { status: 201 });
       }
     }

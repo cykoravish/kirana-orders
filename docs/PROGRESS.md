@@ -3,8 +3,8 @@
 ## Current status
 
 - **Phase:** 3, database and backend (from Phase 0, only the shopkeeper talk is left)
-- **Last updated:** 2027-01-01
-- **Code:** Next.js app connected to PostgreSQL, `/api/health` works. All three tables and their indexes exist locally.
+- **Last updated:** 2027-01-02
+- **Code:** Next.js app connected to PostgreSQL, `/api/health` works. All four tables and their indexes exist locally.
   `POST /api/shops` works: 201, 400 with all field errors, 409 for a used email, 500
 
 ## How it started
@@ -14,8 +14,8 @@ list to a shopkeeper, and chose it.
 
 ## Next task
 
-1. Order API: the user first decides what the browser sends, what the server replies and what can go wrong.
-2. Commit the slug retry in sign-up first (Claude wrote it, asked): two sign-ups with the same name at once now both work.
+1. Login before the order API (user's choice). The `sessions` table exists. `src/lib/session.ts` makes a token, hashes it and saves the row (Claude wrote it at the user's request, tested). Sign-up sets the `session` cookie, and the user saw it in Postman. `POST /api/login` (200, 400, 401) and `POST /api/logout` (204, deletes only this device's row) are written and tested by Claude at the user's request. Next: the user tries logout in Postman and commits, then a check for who is logged in, with cookie renewal.
+2. Sign-up is done and pushed. Later: Hindi shop names all become `shop`, `shop-2`, each repeat adds one query (1001st shop = 1002 queries). A null byte in the name gives 500, not 400.
 
 ## Decisions
 
@@ -33,17 +33,17 @@ list to a shopkeeper, and chose it.
 | 2026-12-27 | Three tables: shops, orders, order_items | Each item has its own price and status |
 | 2026-12-27 | Status: created, in_progress, packed, completed, cancelled | "Delivered" would sound like home delivery |
 | 2026-12-27 | Design rules such as request_id, slug, paise and polling | Hard to change later, see `docs/requirements.md` |
-| 2026-12-27 | Next.js for both frontend and backend, with PostgreSQL | One project to build and deploy, and public pages get good SEO |
-| 2026-12-27 | TypeScript, not plain JavaScript | It catches many mistakes before the code runs |
-| 2026-12-27 | Local PostgreSQL 18 for development | Already installed and running on the laptop |
-| 2026-12-27 | `pg` driver with hand-written SQL, no ORM for now | Learn SQL properly first |
-| 2026-12-27 | Start setup now, write each API's details just before building it | The design is enough to start |
+| 2026-12-27 | Next.js and TypeScript for everything, local PostgreSQL 18, `pg` with hand-written SQL and no ORM for now | One project to deploy, good SEO, fewer mistakes, and learn SQL first |
 | 2026-12-28 | One `item` text column, no separate quantity or unit | Price is for the whole line, and text like "10 rupees of coriander" is hard to split |
 | 2026-12-28 | Added statuses `accepted` and `rejected`: rejected = stopped by the shop, cancelled = stopped by the customer | The customer knows the shop saw the order, and we know who stopped it |
 | 2026-12-30 | Indexes on `order_items.order_id` and `orders.browser_id` (user wrote the second) | Finds an order's items, and a customer's orders, without reading the whole table |
 | 2026-12-30 | Build the create-shop API before the order API | An order needs a shop to point to |
 | 2027-01-01 | `bcryptjs` for password hashing | Pure JavaScript, so no compile problems on install |
 | 2027-01-01 | Slug = only the shop name, and a number (`-2`, `-3`) only if it is taken. User's idea, Claude wrote the loop at the user's request (2027-01-01) | Short link that is easy to read |
+| 2027-01-01 | Session login: random token in a `sessions` table, sent in an `HttpOnly` cookie. Not JWT | One device can be logged out by deleting its row. Only the token's hash is stored, so a leaked database gives no logins |
+| 2027-01-01 | Sign-up also logs the owner in. Owners should never be logged out: browsers keep a cookie 400 days at most, so renew it on visits | Shopkeepers should not have to log in again |
+| 2027-01-01 | No email verification for now. A forgotten password is reset by the user when the owner contacts them | Extra steps put shopkeepers off, and mails can fail |
+| 2027-01-01 | Rate limit in nginx at deployment, for sign-up, login and sending orders | Stops requests before they reach the app |
 
 ## Open questions
 
@@ -75,5 +75,5 @@ Not yet in the user's own words. Ask for a short explain-back on migrations and 
 - **Phase 2 (2026-12-27):** Git and GitHub, Next.js 16.5.3, local `kirana_orders` database, `src/lib/db.ts` with
   `/api/health`, `.env.example`, ESLint, Prettier (skips Markdown) and a short README. The user chose to leave
   the run steps out of the README, so they are in Phase 10. ESLint 10 peer warnings from npm are harmless.
-- **Phase 3 (from 2026-12-27):** The user ran migrations 001 to 003 and wrote `POST /api/shops`, tested with Postman.
-  Claude wrote the slug loop and the 409 reply at the user's request.
+- **Phase 3 (from 2026-12-27):** The user ran migrations 001 to 004 and wrote `POST /api/shops`, tested with Postman.
+  Claude wrote the slug loop, the 409 reply and the final 004 (after the user's own draft) at the user's request.
