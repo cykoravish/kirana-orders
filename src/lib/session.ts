@@ -49,3 +49,22 @@ export async function deleteSession() {
 
   cookieStore.delete("session");
 }
+
+export async function getCurrentShop() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("session")?.value;
+
+  if (!token) {
+    return null;
+  }
+
+  const found = await pool.query<{ id: string; name: string; slug: string }>(
+    `SELECT shops.id, shops.name, shops.slug
+     FROM sessions
+     JOIN shops ON shops.id = sessions.shop_id
+     WHERE sessions.token_hash = $1 AND sessions.expires_at > now()`,
+    [hashToken(token)],
+  );
+
+  return found.rows[0] ?? null;
+}

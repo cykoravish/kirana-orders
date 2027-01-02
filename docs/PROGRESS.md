@@ -14,7 +14,7 @@ list to a shopkeeper, and chose it.
 
 ## Next task
 
-1. Login before the order API (user's choice). The `sessions` table exists. `src/lib/session.ts` makes a token, hashes it and saves the row (Claude wrote it at the user's request, tested). Sign-up sets the `session` cookie, and the user saw it in Postman. `POST /api/login` (200, 400, 401) and `POST /api/logout` (204, deletes only this device's row) are written and tested by Claude at the user's request. Next: the user tries logout in Postman and commits, then a check for who is logged in, with cookie renewal.
+1. Login before the order API (user's choice). The `sessions` table exists. `src/lib/session.ts` makes a token, hashes it and saves the row (Claude wrote it at the user's request, tested). Sign-up sets the `session` cookie, and the user saw it in Postman. `POST /api/login` (200, 400, 401) and `POST /api/logout` (204, deletes only this device's row) are written by Claude at the user's request, and both worked for the user in Postman. Committed, not pushed. `getCurrentShop` tells which shop is logged in (user started it, Claude finished and tested it). `GET /api/me` uses it (Claude wrote and tested it at the user's request). Next: the user tries it in Postman, commits and pushes, then cookie renewal.
 2. Sign-up is done and pushed. Later: Hindi shop names all become `shop`, `shop-2`, each repeat adds one query (1001st shop = 1002 queries). A null byte in the name gives 500, not 400.
 
 ## Decisions
