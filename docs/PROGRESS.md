@@ -5,17 +5,17 @@
 - **Phase:** 3, database and backend (from Phase 0, only the shopkeeper talk is left)
 - **Last updated:** 2027-01-02
 - **Code:** Next.js app connected to PostgreSQL, `/api/health` works. All four tables and their indexes exist locally.
-  `POST /api/shops` works: 201, 400 with all field errors, 409 for a used email, 500
+  `POST /api/shops`, `/api/login`, `/api/logout` and `GET /api/me` work. The user tried all four in Postman.
 
 ## How it started
 
-Looked at many ideas and dropped them. The user then noticed this problem while handing a paper
-list to a shopkeeper, and chose it.
+Looked at many ideas and dropped them. The user noticed this problem while handing a paper list to a shopkeeper.
 
 ## Next task
 
-1. Login before the order API (user's choice). The `sessions` table exists. `src/lib/session.ts` makes a token, hashes it and saves the row (Claude wrote it at the user's request, tested). Sign-up sets the `session` cookie, and the user saw it in Postman. `POST /api/login` (200, 400, 401) and `POST /api/logout` (204, deletes only this device's row) are written by Claude at the user's request, and both worked for the user in Postman. Committed, not pushed. `getCurrentShop` tells which shop is logged in (user started it, Claude finished and tested it). `GET /api/me` uses it (Claude wrote and tested it at the user's request). Next: the user tries it in Postman, commits and pushes, then cookie renewal.
-2. Sign-up is done and pushed. Later: Hindi shop names all become `shop`, `shop-2`, each repeat adds one query (1001st shop = 1002 queries). A null byte in the name gives 500, not 400.
+1. Commit and push the session renewal (`session.ts`, `me/route.ts`, this file). On 2027-01-02 it was written and tested by Claude, but not committed.
+2. Order API, sending an order first. The user decides what the browser sends, what the server replies and what can go wrong. Customers have no login. Owner APIs start with `getCurrentShop()` and reply 401 if it is null.
+3. Later: `/api/me` renews the login on every call, once a day would be enough. Hindi shop names all become `shop`, `shop-2`, each repeat adds one query (1001st shop = 1002 queries). A null byte in the name gives 500, not 400.
 
 ## Decisions
 
@@ -65,8 +65,8 @@ list to a shopkeeper, and chose it.
 ## Learned
 
 Covered so far: `git init/add/commit/push`, `.gitignore`, `psql` (`\l`, `\c`, `\q`), connection string, pool,
-driver vs ORM, route handlers, ESLint vs Prettier, migrations, primary and foreign keys.
-Not yet in the user's own words. Ask for a short explain-back on migrations and foreign keys.
+driver vs ORM, route handlers, ESLint vs Prettier, migrations, primary and foreign keys, sessions, cookies, hashing.
+The user read the login code line by line and asked about each part. Still ask for a short explain-back on migrations and foreign keys.
 
 ## Log
 
@@ -76,4 +76,4 @@ Not yet in the user's own words. Ask for a short explain-back on migrations and 
   `/api/health`, `.env.example`, ESLint, Prettier (skips Markdown) and a short README. The user chose to leave
   the run steps out of the README, so they are in Phase 10. ESLint 10 peer warnings from npm are harmless.
 - **Phase 3 (from 2026-12-27):** The user ran migrations 001 to 004 and wrote `POST /api/shops`, tested with Postman.
-  Claude wrote the slug loop, the 409 reply and the final 004 (after the user's own draft) at the user's request.
+  Claude wrote the slug loop, the 409 reply, the final 004 and most of the login code (`src/lib/session.ts`, login, logout, me with cookie renewal) at the user's request.

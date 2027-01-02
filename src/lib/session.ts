@@ -68,3 +68,21 @@ export async function getCurrentShop() {
 
   return found.rows[0] ?? null;
 }
+
+// Call this when the owner opens a page, so a shop in use is never logged out
+export async function renewSession() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("session")?.value;
+
+  if (!token) {
+    return;
+  }
+
+  await pool.query(
+    `UPDATE sessions
+     SET last_used_at = now(), expires_at = now() + interval '400 days'
+     WHERE token_hash = $1 AND expires_at > now()`,
+    [hashToken(token)],
+  );
+  await setSessionCookie(token);
+}
